@@ -1,0 +1,8 @@
+# Local artifacts (existing academic files remain tracked)
+.RData
+.Rhistory
+.Rproj.user/
+/output/
+__pycache__/
+.pytest_cache/
+.venv/
