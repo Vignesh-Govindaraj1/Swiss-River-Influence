@@ -35,6 +35,21 @@ Fit each station independently through 31 December 2022, then evaluate fixed coe
 
 Report MAE and RMSE in degrees Celsius, identical evaluation dates for all three models, station-specific missingness and holdout coverage. This is a one-day-ahead rolling-input experiment, not a year-ahead forecast or evidence of real-world hydrological skill. The simulated weather signal is deliberately constructed; comparative results cannot establish causal influence.
 
+### Observed synthetic run
+
+R 4.5.2, seed 42. The held-out 2023 calendar contained 365 candidate days per station. The quality contract retained 360 for DEMO_A and 358 for DEMO_B (718 of 730 station-days; missing targets/features excluded consistently).
+
+| Station | Model | MAE (°C) | RMSE (°C) |
+| --- | --- | ---: | ---: |
+| DEMO_A | Persistence | 0.707355 | 0.919133 |
+| DEMO_A | Seasonal AR | 0.671904 | 0.859442 |
+| DEMO_A | Weather AR | 0.500173 | 0.643550 |
+| DEMO_B | Persistence | 0.653579 | 0.816321 |
+| DEMO_B | Seasonal AR | 0.622450 | 0.772838 |
+| DEMO_B | Weather AR | 0.474512 | 0.597405 |
+
+The weather-assisted model reduced errors on both synthetic stations. The simulation explicitly embeds lagged meteorological inputs, so these observed scores validate the experiment mechanics rather than actual river forecast accuracy. Results were recorded in the [R CI run](https://github.com/Vignesh-Govindaraj1/Swiss-River-Influence/actions/runs/51861277969).
+
 ## Historical implementation
 
 - [Cleaning_Weather_Dataset.R](Cleaning_Weather_Dataset.R) and `cleaning.py`: weather filtering and external station-data preparation sketches.
